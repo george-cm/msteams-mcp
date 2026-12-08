@@ -27,6 +27,14 @@ Members: 1:1 chats derive both ids from `19:<a>_<b>@unq.gbl.spaces` (the caller 
 - Graph `invite` (the original hypothesis) was not chosen: its result shape is unverified, `createLink` + `grant` reproduces the client's permission exactly.
 - Live self-notes send 2026-11-25: both entries read back, both files downloaded byte-identical.
 
+## Local Devin CLI deployment - verified 2026-12-08
+
+- Attachment support is already on fork main; security-hardening PR #1 is not required.
+- `devin mcp get teams` confirmed the user-level configuration launches Node with `C:\Users\George.Murga\projects\msteams-mcp\dist\index.js`. Configuration source: `C:\Users\George.Murga\AppData\Roaming\devin\mcp_config.json`.
+- Ran `npm run build` successfully in the main checkout, then connected a fresh MCP SDK client to that compiled server. `listTools` advertised `teams_send_message.files` (absolute paths, max 10 files, 4 MB each). No message sent during this check.
+- Rebuild the main checkout after source changes: building only a feature worktree does not update this launch target. New local Devin CLI sessions can load the rebuilt server; existing sessions may retain an older process/tool schema.
+- This confirms attachment tool availability, not Graph authorization or delivery. Actual sends still require valid Graph auth and paths accepted by the upload guard.
+
 ## Open
 
 - CONFIRMED 2026-11-26: `grant` accepts `objectId` recipients. Verified live 2026-11-26 in two real 1:1 chats (server messages `1795690515745`, `1795691066392`): Graph shows each file's `view`/`users` link with role `read` granted to exactly the other member's object ID, and a colleague opened both attachments in Teams.
